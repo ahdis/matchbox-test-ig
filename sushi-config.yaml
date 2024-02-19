@@ -3,11 +3,11 @@
 
 # Package name
 # https://confluence.hl7.org/display/FHIR/NPM+Package+Specification#NPMPackageSpecification-Packagename
-id: ch.fhir.ig.ch-ig
-canonical: http://fhir.ch/ig/ch-ig
-name: CH_IG
-title: "CH IG (R4)"
-description: Implementation Guide CH IG (R4) for ...
+id: matchbox.health.test.ig.r4
+canonical: http://matchbox.health/ig/test/r4
+name: MatchboxTestIG
+title: "Matchbox Test Implementation Guide Release 4"
+description: Implementation Guide for Testing with matchbox
 status: draft
 license: CC0-1.0
 copyright: CC0-1.0
@@ -18,16 +18,15 @@ fhirVersion: 4.0.1
 copyrightYear: 2024+
 releaseLabel: ci-build # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
 publisher:
-  name: HL7 Switzerland
+  name: ahdis ag
 contact:
-  - name: HL7 Switzerland
+  - name: ahdis ag
     telecom:
       - system: url
-        value: https://www.hl7.ch/
+        value: https://www.ahdis.ch/
 
 dependencies:
   hl7.terminology: 5.4.0
-  ch.fhir.ig.ch-core: 4.0.1
 
 pages:
   index.md:
@@ -52,8 +51,3 @@ menu:
 parameters:
   excludettl: true
   allow-extensible-warnings: true
-
-resources:
-  CodeSystem/ch-ig-example-translation:
-    name: CH IG Example Translation
-    exampleBoolean: false

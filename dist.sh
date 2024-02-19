@@ -1,0 +1,1 @@
+cp ./output/package.tgz ../matchbox/matchbox-server/src/test/resources/matchbox.health.test.ig.r4-0.1.0.tgz

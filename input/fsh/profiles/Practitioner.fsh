@@ -1,7 +1,6 @@
-Profile: ChIgPractitioner
-Parent: $ChCorePractitioner
-Id: ch-ig-practitioner
-Title: "CH IG Practitioner"
-Description: "CH IG Practitioner profile is just an example!"
-* . ^short = "CH IG Practitioner"
-
+Profile: PractitionerIdentifierRquired
+Parent: Practitioner
+Id: practitioner-identifier-required
+Title: "Practitioner with a rqeuired identifier"
+Description: "Practitioner with a rqeuired identifier"
+* identifier 1..
