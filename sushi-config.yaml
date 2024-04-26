@@ -51,3 +51,4 @@ menu:
 parameters:
   excludettl: true
   allow-extensible-warnings: true
+  apply-version: false
