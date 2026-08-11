@@ -26,8 +26,7 @@ contact:
         value: https://www.ahdis.ch/
 
 dependencies:
-  hl7.terminology.r4: 6.3.0
-  hl7.fhir.extensions.r5: 4.0.1
+  hl7.fhir.uv.xver-r5.r4: 0.1.0
 
 pages:
   index.md:
