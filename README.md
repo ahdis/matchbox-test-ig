@@ -37,8 +37,9 @@ The package (`output/package.tgz` of the build) is copied to the Matchbox reposi
 1. Add what the test needs as FSH in `input/fsh/`.
 2. Raise `version` in `sushi-config.yaml`.
 3. Build the IG (see below).
-4. Copy `output/package.tgz` to both test resource folders of Matchbox as `matchbox.health.test.ig.r4-<version>.tgz`,
-   and remove the old version.
+4. Run `./dist.sh`. It copies `output/package.tgz` to both test resource folders of Matchbox as
+   `matchbox.health.test.ig.r4-<version>.tgz` and removes the old versions there. It expects the Matchbox repository
+   next to this one, or in `MATCHBOX_DIR`.
 5. In Matchbox, update the references to the old version (search for `matchbox.health.test.ig.r4`), e.g. in
    `application-test-r4.yaml` and in the tests.
 
