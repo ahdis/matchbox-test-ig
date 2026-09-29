@@ -10,3 +10,9 @@ fsh-generated/**
 
 # editing files and folders
 .vscode/**
+
+# macOS
+.DS_Store
+
+# written by the IG Publisher
+Requirements-fromNarrative.json
