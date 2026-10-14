@@ -4,7 +4,7 @@
 [Matchbox](https://github.com/ahdis/matchbox). The tests of matchbox-engine and matchbox-server use it when they need
 profiles, examples or a package to load. That way they don't depend on the content of a real IG.
 
-- Package: `matchbox.health.test.ig.r4`, current version 0.3.0
+- Package: `matchbox.health.test.ig.r4`, current version 0.3.1
 - Canonical: `http://matchbox.health/ig/test/r4`
 - FHIR version: 4.0.1
 - Dependencies: `hl7.fhir.uv.xver-r5.r4#0.1.0` (the R5 extensions for R4)
