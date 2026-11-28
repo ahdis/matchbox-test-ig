@@ -4,10 +4,11 @@ Versions of the package `matchbox.health.test.ig.r4`, newest first. See "Version
 
 ## 0.3.2 (2026-11-28)
 
-- Dependencies pinned to the packages bundled with matchbox-engine 5.0.0: `hl7.terminology.r4#7.3.0` and
-  `hl7.fhir.uv.extensions.r4#5.4.1`. 0.3.1 depended on `hl7.terminology.r4#7.4.0` and
-  `hl7.fhir.uv.extensions.r4#5.3.0`, the latest versions at the time of its build, which the tests of Matchbox
-  downloaded from the registry ([ahdis/matchbox#701](https://github.com/ahdis/matchbox/pull/701))
+- Dependencies on the latest `hl7.terminology.r4#7.5.0` and `hl7.fhir.uv.extensions.r4#5.4.1`, the versions bundled
+  with matchbox-engine since [ahdis/matchbox#701](https://github.com/ahdis/matchbox/pull/701), and listed in
+  `sushi-config.yaml`. 0.3.1 depended on `hl7.terminology.r4#7.4.0` and `hl7.fhir.uv.extensions.r4#5.3.0`, the latest
+  versions at the time of its build, while matchbox-engine bundled 7.3.0 and 5.3.0, later 5.4.1: the tests of
+  Matchbox downloaded the packages from the registry
 - `document-compositionC`: `type.coding` is 1..1, as in the 0.3.1 package. The sources of 0.3.1 in this repository
   had it as 0..1
 - No other change of the profiles and examples. Built with IG Publisher 3.0.8, which writes the examples to the

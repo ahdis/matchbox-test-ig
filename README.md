@@ -7,9 +7,9 @@ profiles, examples or a package to load. That way they don't depend on the conte
 - Package: `matchbox.health.test.ig.r4`, current version 0.3.2 (see the [changelog](CHANGELOG.md))
 - Canonical: `http://matchbox.health/ig/test/r4`
 - FHIR version: 4.0.1
-- Dependencies: `hl7.terminology.r4#7.3.0`, `hl7.fhir.uv.extensions.r4#5.4.1` and `hl7.fhir.uv.xver-r5.r4#0.1.0` (the
-  R5 extensions for R4), all three in the version that is bundled with matchbox-engine (see
-  [Dependencies](#dependencies))
+- Dependencies: `hl7.terminology.r4#7.5.0`, `hl7.fhir.uv.extensions.r4#5.4.1` and `hl7.fhir.uv.xver-r5.r4#0.1.0` (the
+  R5 extensions for R4), all three in their latest version, which is also the version bundled with matchbox-engine
+  (see [Dependencies](#dependencies))
 - Not published: the package is only used from the test resources of Matchbox
 
 ## Content
@@ -36,18 +36,24 @@ The package (`output/package.tgz` of the build) is copied to the Matchbox reposi
 
 ## Dependencies
 
-The tests of Matchbox must not download packages from the registry. A dependency of the test IG that isn't bundled
-with matchbox-engine in exactly that version is downloaded from packages2.fhir.org when the test server starts, with
-its own dependencies, and it changes the number of installed IGs the tests see.
+The test IG and matchbox-engine both use the latest version of `hl7.terminology.r4` and `hl7.fhir.uv.extensions.r4`,
+and it has to be the same one: the tests of Matchbox must not download packages from the registry. A dependency of the
+test IG that isn't bundled with matchbox-engine in exactly that version is downloaded from packages2.fhir.org when the
+test server starts, with its own dependencies, and it changes the number of installed IGs the tests see.
 
-The IG Publisher adds `hl7.terminology.r4` and `hl7.fhir.uv.extensions.r4` to every IG, in their latest version, unless
-the IG lists them. They are therefore pinned in `sushi-config.yaml` to the versions of `PACKAGE_R4_TERMINOLOGY` and
-`PACKAGE_R4_UV_EXTENSIONS` in
+The IG Publisher adds the two packages to every IG in their latest version if the IG doesn't list them. They are
+listed in `sushi-config.yaml`, so that a build is reproducible and a new release of a package is a visible change. The
+versions bundled with matchbox-engine are `PACKAGE_R4_TERMINOLOGY` and `PACKAGE_R4_UV_EXTENSIONS` in
 [`MatchboxEngine.java`](https://github.com/ahdis/matchbox/blob/main/matchbox-engine/src/main/java/ch/ahdis/matchbox/engine/MatchboxEngine.java).
 `dist.sh` compares the dependencies of the package with these constants and stops if they differ.
 
-When Matchbox updates one of its bundled packages, the test IG needs a new version with the same change, in the same
-pull request of Matchbox. The QA report then warns that a dependency isn't the most recent version, which is expected.
+When a new version of one of the two packages is released (the QA report then warns that the dependency isn't the most
+recent version; the latest version is the `latest` of `https://packages2.fhir.org/packages/<package>`):
+
+1. In Matchbox, update the bundled package (the `.tgz` files for R4 and R5 in `matchbox-engine/src/main/resources`,
+   the constants in `MatchboxEngine.java` and the other references to the old version).
+2. Here, raise the dependency and the version in `sushi-config.yaml` and build the new package.
+3. Add it to the same pull request of Matchbox with `dist.sh`.
 
 ## Versioning
 
@@ -56,7 +62,7 @@ A version of the package is built once, from a commit of this repository:
 - Every change of the content or of the dependencies gets a new version in `sushi-config.yaml`, also a rebuild with
   another version of a dependency. A package that is in the Matchbox repository is never replaced by another build
   with the same version.
-- Patch version (0.3.1 to 0.3.2) for a rebuild or a change of the dependencies, minor version (0.3.2 to 0.4.0) for new
+- Patch version (0.3.1 to 0.3.2) for a rebuild or an update of the dependencies, minor version (0.3.2 to 0.4.0) for new
   or changed profiles and examples.
 - Each version has an entry in [CHANGELOG.md](CHANGELOG.md), with the version of the IG Publisher of the build.
 - Build the package from committed sources: `dist.sh` stops if the working tree has changes. After the merge, tag the

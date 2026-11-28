@@ -25,11 +25,11 @@ contact:
       - system: url
         value: https://www.ahdis.ch/
 
-# The IG Publisher adds hl7.terminology.r4 and hl7.fhir.uv.extensions.r4 in their latest version if they aren't
-# listed here. They are pinned to the versions bundled with matchbox-engine (PACKAGE_R4_TERMINOLOGY and
-# PACKAGE_R4_UV_EXTENSIONS in MatchboxEngine.java), otherwise the tests of Matchbox download them from the registry.
+# hl7.terminology.r4 and hl7.fhir.uv.extensions.r4 are listed in their latest version, which is also the version
+# bundled with matchbox-engine (PACKAGE_R4_TERMINOLOGY and PACKAGE_R4_UV_EXTENSIONS in MatchboxEngine.java). With
+# another version the tests of Matchbox download them from the registry. Update both together, see the README.
 dependencies:
-  hl7.terminology.r4: 7.3.0
+  hl7.terminology.r4: 7.5.0
   hl7.fhir.uv.extensions.r4: 5.4.1
   hl7.fhir.uv.xver-r5.r4: 0.1.0
 
