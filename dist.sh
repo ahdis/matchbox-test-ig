@@ -22,6 +22,26 @@ if ! tar xzf "$PACKAGE" -O package/package.json | grep -q "\"version\" *: *\"$VE
   exit 1
 fi
 
+if [ -n "$(git status --porcelain)" ]; then
+  echo "The working tree has changes: commit them and build the IG again, a version is built from a commit" >&2
+  exit 1
+fi
+
+# The dependencies must be the packages bundled with matchbox-engine, otherwise the tests of Matchbox download them
+ENGINE="$MATCHBOX_DIR/matchbox-engine/src/main/java/ch/ahdis/matchbox/engine/MatchboxEngine.java"
+for CONSTANT in PACKAGE_R4_TERMINOLOGY PACKAGE_R4_UV_EXTENSIONS; do
+  BUNDLED=$(sed -n "s/.*String $CONSTANT *= *\"\([^\"]*\)\".*/\1/p" "$ENGINE")
+  if [ -z "$BUNDLED" ]; then
+    echo "$CONSTANT not found in $ENGINE" >&2
+    exit 1
+  fi
+  if ! tar xzf "$PACKAGE" -O package/package.json | grep -q "\"${BUNDLED%%#*}\" *: *\"${BUNDLED##*#}\""; then
+    echo "$PACKAGE doesn't depend on $BUNDLED, the version bundled with matchbox-engine in $MATCHBOX_DIR:" >&2
+    echo "pin it in the dependencies of sushi-config.yaml and build the IG again" >&2
+    exit 1
+  fi
+done
+
 for DIR in matchbox-engine/src/test/resources matchbox-server/src/test/resources; do
   TARGET="$MATCHBOX_DIR/$DIR"
   if [ ! -d "$TARGET" ]; then

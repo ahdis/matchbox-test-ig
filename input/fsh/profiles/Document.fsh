@@ -50,7 +50,7 @@ Description: "A composition with a fixed type coding"
 * type.coding 1..1
 * type.coding = http://snomed.info/sct#761938008
 
-// "C" is a document Bundle with a fixed but optional Composition.type coding, and no fixed Composition.category
+// "C" is a document Bundle with a fixed Composition.type coding and a fixed but optional Composition.category coding
 Profile: DocumentBundleC
 Parent: Bundle
 Id: document-bundleC
@@ -71,8 +71,8 @@ Profile: DocumentCompositionC
 Parent: Composition
 Id: document-compositionC
 Title: "Document Composition C"
-Description: "A composition with a fixed type coding"
-// We keep type.coding 0..1 (optional)
+Description: "A composition with a fixed type coding and a fixed, optional category coding"
+* type.coding 1..1
 * type.coding = http://snomed.info/sct#761931002
 // We keep category and category.coding 0..1 (optional)
 * category.coding = urn:oid:2.16.756.5.30.1.127.3.10.10#urn:che:epr:ch-vacd:vaccination-record:2022

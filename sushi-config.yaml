@@ -12,8 +12,8 @@ status: draft
 license: CC0-1.0
 copyright: CC0-1.0
 jurisdiction: urn:iso:std:iso:3166#CHE
-date: 2026-10-14
-version: 0.3.1
+date: 2026-11-28
+version: 0.3.2
 fhirVersion: 4.0.1
 copyrightYear: 2024+
 releaseLabel: ci-build # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -25,7 +25,12 @@ contact:
       - system: url
         value: https://www.ahdis.ch/
 
+# The IG Publisher adds hl7.terminology.r4 and hl7.fhir.uv.extensions.r4 in their latest version if they aren't
+# listed here. They are pinned to the versions bundled with matchbox-engine (PACKAGE_R4_TERMINOLOGY and
+# PACKAGE_R4_UV_EXTENSIONS in MatchboxEngine.java), otherwise the tests of Matchbox download them from the registry.
 dependencies:
+  hl7.terminology.r4: 7.3.0
+  hl7.fhir.uv.extensions.r4: 5.4.1
   hl7.fhir.uv.xver-r5.r4: 0.1.0
 
 pages:
